@@ -3,37 +3,281 @@
    CONFIGURACIÓN
 ========================= */
 
-const introVideo = document.getElementById("intro-video");
-const animationVideo = document.getElementById("animation-video");
-const countdown = document.getElementById("countdown");
-
-const fadeDuration = 1.7;
-const countdownDuration = 5000;
+const VERSION = '20261203-08';
 
 const targetDate = new Date(
-    "2026-12-03T23:59:00-04:00"
+    '2026-12-03T23:59:00-04:00'
 ).getTime();
 
-let currentPhase = "intro";
-let countdownTimeout = null;
-let animationDisabled = false;
+const switchDate = targetDate - 2 * 60 * 60 * 1000;
+
+const countdownDelay = 3000;
+const backupCountdownDelay = 1000;
+
+const test = new URLSearchParams(location.search).get('test');
+const started = Date.now();
+
+const countdown = document.getElementById('countdown');
+
+const videos = [
+    'intro-video',
+    'animation-video'
+].map(id => document.getElementById(id));
+
+const backups = [
+    'intro-backup',
+    'animation-backup'
+].map(id => document.getElementById(id));
+
+const sources = [
+    'video/intro.mp4',
+    'video/animation.mp4'
+];
+
+let stage = -1;
+let pending = false;
+let retryAt = 0;
+let token = 0;
+
+let countdownRevealTimer = null;
+let countdownMode = null;
 
 
 /* =========================
-   CONFIGURACIÓN DE VIDEOS
+   APARICIÓN DEL CONTADOR
 ========================= */
 
-[introVideo, animationVideo].forEach(video => {
+function revealCountdown(mode) {
+
+    if (countdown.classList.contains('is-visible')) return;
+
+    // Evitar reiniciar el temporizador en cada loop.
+    if (countdownMode === mode) return;
+
+    clearTimeout(countdownRevealTimer);
+
+    countdownMode = mode;
+
+    const delay = mode === 'video'
+        ? countdownDelay
+        : backupCountdownDelay;
+
+    countdownRevealTimer = setTimeout(() => {
+
+        countdown.classList.add('is-visible');
+
+    }, delay);
+
+}
+
+
+/* =========================
+   SELECCIÓN DEL VIDEO
+========================= */
+
+function desiredStage() {
+
+    if (test === '1') return 0;
+
+    if (test === '2') return 1;
+
+    if (test === 'switch') {
+        return Date.now() - started >= 10000 ? 1 : 0;
+    }
+
+    return Date.now() >= switchDate ? 1 : 0;
+
+}
+
+
+/* =========================
+   IMAGEN DE RESPALDO
+========================= */
+
+function showBackup(confirmed = false) {
+
+    videos.forEach(video => {
+        video.classList.remove('is-visible');
+    });
+
+    backups.forEach((img, i) => {
+        img.classList.toggle('is-visible', i === stage);
+    });
+
+    // Solo adelantar el contador si el video
+    // realmente está bloqueado o ha fallado.
+
+    if (confirmed) {
+        revealCountdown('backup');
+    }
+
+}
+
+
+/* =========================
+   MOSTRAR VIDEO
+========================= */
+
+function showVideo(i) {
+
+    if (
+        i !== stage ||
+        test === 'backup' ||
+        videos[i].paused
+    ) return;
+
+    backups.forEach(img => {
+        img.classList.remove('is-visible');
+    });
+
+    videos.forEach((video, index) => {
+        video.classList.toggle('is-visible', index === i);
+    });
+
+    revealCountdown('video');
+
+}
+
+
+/* =========================
+   REPRODUCCIÓN
+========================= */
+
+function tryPlay(force = false) {
+
+    if (stage < 0 || test === 'backup') return;
+
+    const i = stage;
+    const video = videos[i];
+
+    if (!video.paused && !video.error && !pending) return;
+
+    if (!force && (pending || Date.now() < retryAt)) return;
+
+    const current = ++token;
+
+    pending = true;
+    retryAt = Date.now() + 5000;
+
+    if (!video.getAttribute('src')) {
+        video.src = `${sources[i]}?v=${VERSION}`;
+    }
+
+    if (video.error) {
+        video.load();
+    }
+
+    video.muted = true;
+
+    function failed(error) {
+
+        if (current !== token || stage !== i) return;
+
+        pending = false;
+
+        showBackup(true);
+
+        console.warn('Video no disponible:', error);
+
+    }
+
+    try {
+
+        Promise.resolve(video.play()).then(() => {
+
+            if (current !== token || stage !== i) return;
+
+            pending = false;
+
+            showVideo(i);
+
+        }).catch(failed);
+
+    } catch (error) {
+
+        failed(error);
+
+    }
+
+}
+
+
+/* =========================
+   EVENTOS DE VIDEO
+========================= */
+
+videos.forEach((video, i) => {
 
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    video.loop = true;
 
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
+    video.addEventListener('playing', () => {
+
+        if (stage !== i) {
+
+            video.pause();
+            return;
+
+        }
+
+        pending = false;
+
+        showVideo(i);
+
+    });
+
+    ['pause', 'error'].forEach(event => {
+
+        video.addEventListener(event, () => {
+
+            if (stage !== i) return;
+
+            showBackup(true);
+
+            pending = false;
+            retryAt = Date.now() + 5000;
+
+        });
+
+    });
 
 });
+
+
+/* =========================
+   SINCRONIZAR ETAPA
+========================= */
+
+function syncStage() {
+
+    const next = desiredStage();
+
+    if (next !== stage) {
+
+        stage = next;
+
+        token++;
+
+        pending = false;
+        retryAt = 0;
+
+        videos.forEach((video, i) => {
+
+            if (i !== stage) {
+                video.pause();
+            }
+
+        });
+
+        showBackup(test === 'backup');
+
+    }
+
+    tryPlay();
+
+}
 
 
 /* =========================
@@ -42,265 +286,71 @@ let animationDisabled = false;
 
 function updateCountdown() {
 
-    const now = Date.now();
+    const total = Math.ceil(
+        Math.max(0, targetDate - Date.now()) / 1000
+    );
 
-    const distance = Math.max(0, targetDate - now);
+    const format = n => String(n).padStart(2, '0');
 
-    const totalSeconds = Math.ceil(distance / 1000);
-
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    const format = (number) =>
-        String(number).padStart(2, "0");
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor(total % 3600 / 60);
+    const seconds = total % 60;
 
     countdown.textContent =
         `${format(hours)}:${format(minutes)}:${format(seconds)}`;
 
-}
-
-updateCountdown();
-
-setInterval(updateCountdown, 250);
-
-
-/* =========================
-   CONTROL DE VISIBILIDAD
-========================= */
-
-function showElement(element) {
-
-    [introVideo, animationVideo, countdown].forEach(item => {
-
-        item.classList.toggle(
-            "is-visible",
-            item === element
-        );
-
-    });
+    syncStage();
 
 }
 
 
 /* =========================
-   MOSTRAR CONTADOR
+   RESPALDO POR CARGA LENTA
 ========================= */
 
-function showCountdown() {
+// Si el navegador no reproduce el video
+// ni devuelve un error, evitar que el
+// contador permanezca oculto indefinidamente.
 
-    if (currentPhase === "countdown") return;
+setTimeout(() => {
 
-    currentPhase = "countdown";
+    if (!countdownMode) {
 
-    clearTimeout(countdownTimeout);
-
-    showElement(countdown);
-
-    if (!animationDisabled) {
-
-        countdownTimeout = setTimeout(
-            playAnimation,
-            countdownDuration
-        );
+        revealCountdown('backup');
 
     }
 
-}
-
-
-/* =========================
-   VIDEO DE INTRODUCCIÓN
-========================= */
-
-introVideo.addEventListener("playing", () => {
-
-    if (currentPhase === "intro") {
-
-        showElement(introVideo);
-
-    }
-
-});
-
-
-introVideo.addEventListener("timeupdate", () => {
-
-    if (currentPhase !== "intro") return;
-
-    if (!Number.isFinite(introVideo.duration)) return;
-
-    const remainingTime =
-        introVideo.duration - introVideo.currentTime;
-
-    if (remainingTime <= fadeDuration) {
-
-        showCountdown();
-
-    }
-
-});
-
-
-introVideo.addEventListener("ended", () => {
-
-    if (currentPhase === "intro") {
-
-        showCountdown();
-
-    }
-
-});
-
-
-introVideo.addEventListener("error", () => {
-
-    if (currentPhase === "intro") {
-
-        showCountdown();
-
-    }
-
-});
-
-
-/* =========================
-   VIDEO SECUNDARIO
-========================= */
-
-async function playAnimation() {
-
-    if (animationDisabled) return;
-
-    if (currentPhase !== "countdown") return;
-
-    currentPhase = "animation-loading";
-
-    introVideo.pause();
-
-    try {
-
-        animationVideo.currentTime = 0;
-        animationVideo.muted = true;
-
-        // El contador permanece visible
-        // hasta que el video comience a reproducirse.
-
-        await animationVideo.play();
-
-    } catch (error) {
-
-        console.warn(
-            "Error al reproducir la animación:",
-            error
-        );
-
-        animationDisabled = true;
-
-        showCountdown();
-
-    }
-
-}
-
-
-animationVideo.addEventListener("playing", () => {
-
-    if (
-        currentPhase === "animation-loading" ||
-        currentPhase === "animation"
-    ) {
-
-        currentPhase = "animation";
-
-        showElement(animationVideo);
-
-    }
-
-});
-
-
-animationVideo.addEventListener("timeupdate", () => {
-
-    if (currentPhase !== "animation") return;
-
-    if (!Number.isFinite(animationVideo.duration)) return;
-
-    const remainingTime =
-        animationVideo.duration - animationVideo.currentTime;
-
-    if (remainingTime <= fadeDuration) {
-
-        showCountdown();
-
-    }
-
-});
-
-
-animationVideo.addEventListener("ended", () => {
-
-    if (currentPhase === "animation") {
-
-        showCountdown();
-
-    }
-
-});
-
-
-animationVideo.addEventListener("error", () => {
-
-    animationDisabled = true;
-
-    clearTimeout(countdownTimeout);
-
-    if (
-        currentPhase === "animation" ||
-        currentPhase === "animation-loading"
-    ) {
-
-        showCountdown();
-
-    }
-
-});
+}, 5000);
 
 
 /* =========================
    INICIAR EXPERIENCIA
 ========================= */
 
-async function startExperience() {
+updateCountdown();
 
-    try {
+setInterval(updateCountdown, 250);
 
-        await introVideo.play();
+document.addEventListener('visibilitychange', () => {
 
-        if (
-            currentPhase === "intro" &&
-            !introVideo.paused
-        ) {
+    if (!document.hidden) {
 
-            showElement(introVideo);
-
-        }
-
-    } catch (error) {
-
-        console.warn(
-            "Error al reproducir la introducción:",
-            error
-        );
-
-        if (currentPhase === "intro") {
-
-            showCountdown();
-
-        }
+        updateCountdown();
+        tryPlay(true);
 
     }
 
-}
+});
 
-startExperience();
+window.addEventListener('pageshow', () => {
+
+    updateCountdown();
+    tryPlay(true);
+
+});
+
+document.addEventListener('pointerdown', () => {
+
+    tryPlay(true);
+
+}, { passive: true });

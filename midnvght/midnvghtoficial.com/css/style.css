@@ -17,10 +17,10 @@
 --social-gap: 8px;
 
 --video-width: 450px;
---fade-duration: 0.8s;
+--fade-duration: 1.7s;
 
 --countdown-size: 90px;
---countdown-color: #92adcf;
+--countdown-color: #fff;
 
 --animation-width: 450px;
 }
@@ -65,7 +65,7 @@ img {
     height: 100vh;
     height: 100dvh;
 
-    background-image: url("../img/bg-desktop.webp");
+    background-image: url("../img/bg-desktop.webp?v=20261203-04");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -114,28 +114,42 @@ img {
 }
 
 .center-video,
+.center-backup,
 .countdown {
     grid-area: 1 / 1;
-
+    min-width: 0;
     opacity: 0;
-    transition: opacity var(--fade-duration) ease-in-out;
 }
 
-#animation-video {
-    width: var(--animation-width);
-}
 
 /* =========================
-   VIDEOS
+   VIDEOS E IMÁGENES BACKUP
 ========================= */
 
-.center-video {
+.center-video,
+.center-backup {
     display: block;
     width: var(--video-width);
     max-width: 100%;
     height: auto;
 
     object-fit: contain;
+    mix-blend-mode: normal;
+
+    visibility: hidden;
+    transition: none;
+    z-index: 0;
+}
+
+#animation-video,
+#animation-backup {
+    width: var(--animation-width);
+}
+
+.center-video.is-visible,
+.center-backup.is-visible {
+    opacity: 1;
+    visibility: visible;
 }
 
 
@@ -144,8 +158,10 @@ img {
 ========================= */
 
 .countdown {
+    z-index: 2;
+
     font-family: Arial, Helvetica, sans-serif;
-    font-size: var(--countdown-size);
+    font-size: min(var(--countdown-size), 13vw);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.04em;
@@ -154,6 +170,13 @@ img {
     color: var(--countdown-color);
     white-space: nowrap;
     text-align: center;
+
+    mix-blend-mode: difference;
+    transition: opacity var(--fade-duration) ease-in-out;
+}
+
+.countdown.is-visible {
+    opacity: 1;
 }
 
 
@@ -246,13 +269,13 @@ img {
         --social-gap: 6px;
 
         --video-width: 320px;
-        --countdown-size: 65px;
+        --countdown-size: 75px;
 
         --animation-width: 320px;
     }
 
     .landing {
-        background-image: url("../img/bg-mobile.webp");
+        background-image: url("../img/bg-mobile.webp?v=20261203-04");
     }
 
     .social-links {

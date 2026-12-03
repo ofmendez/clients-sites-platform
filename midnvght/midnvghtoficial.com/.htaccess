@@ -1,0 +1,6 @@
+# Apache: revalidar HTML para recibir las nuevas rutas versionadas.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|htm)$">
+        Header always set Cache-Control "no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+</IfModule>
