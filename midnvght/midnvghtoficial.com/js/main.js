@@ -3,7 +3,7 @@
    CONFIGURACIÓN
 ========================= */
 
-const VERSION = '20261203-08';
+const VERSION = '20261203-11';
 
 const targetDate = new Date(
     '2026-12-03T23:59:00-04:00'
@@ -34,6 +34,24 @@ const sources = [
     'video/animation.mp4'
 ];
 
+let released = false;
+const landing = document.querySelector('.landing');
+const releaseCenter = document.querySelector('.release-center');
+const releaseInfo = document.querySelector('.release-info');
+function activateRelease() {
+    if (released) return;
+    released = true;
+    stage = -1;
+    token++;
+    clearTimeout(countdownRevealTimer);
+    videos.forEach(video => { video.pause(); video.removeAttribute('src'); video.load(); });
+    document.querySelector('.center-content').hidden = true;
+    document.querySelector('.presave-button').hidden = true;
+    releaseCenter.hidden = false;
+    releaseInfo.hidden = false;
+    landing.classList.add('is-released');
+    document.querySelector('meta[name="theme-color"]').content = '#202020';
+}
 let stage = -1;
 let pending = false;
 let retryAt = 0;
@@ -145,7 +163,7 @@ function showVideo(i) {
 
 function tryPlay(force = false) {
 
-    if (stage < 0 || test === 'backup') return;
+    if (released || stage < 0 || test === 'backup') return;
 
     const i = stage;
     const video = videos[i];
@@ -285,6 +303,11 @@ function syncStage() {
 ========================= */
 
 function updateCountdown() {
+    if (released) return;
+    if (test === 'release' || (test === 'launch' && Date.now() - started >= 10000) || (!['1','2','switch','backup','launch'].includes(test) && Date.now() >= targetDate)) {
+        activateRelease();
+        return;
+    }
 
     const total = Math.ceil(
         Math.max(0, targetDate - Date.now()) / 1000
@@ -314,7 +337,7 @@ function updateCountdown() {
 
 setTimeout(() => {
 
-    if (!countdownMode) {
+    if (!released && !countdownMode) {
 
         revealCountdown('backup');
 
