@@ -293,7 +293,6 @@ const tourDatesLATAM = [
     date: "DEC 07",
     city: "SANTIAGO, CHILE",
     venue: "Movistar Arena",
-    status: "tickets",
     status: "soldout",
     labelStatus: "soldout"
   },
@@ -301,9 +300,8 @@ const tourDatesLATAM = [
     date: "DEC 08",
     city: "SANTIAGO, CHILE",
     venue: "Vibra Fest, Hipódromo Chile",
-    status: "tickets",
-    url: "https://vibrafest.cl/",
-    labelStatus: "newdate"
+    status: "soldout",
+    labelStatus: "soldout"
   },
   {
     date: "DEC 12",
