@@ -1,413 +1,304 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+  <!-- CONFIGURACIÓN GENERAL -->
 
-    <!-- ========================================
-         SEO PRINCIPAL
-    ========================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Flavorz Pack — Dei V | Escúchalo ahora</title>
+  <!-- SEO -->
 
-    <meta
-        name="description"
-        content="Escucha Flavorz Pack de Dei V. Disponible ahora en Spotify, Apple Music, Amazon Music, SoundCloud, Deezer y TIDAL."
-    >
+  <title>After Taste – Dei V | Escúchalo aquí</title>
 
-    <meta name="author" content="Dei V">
+  <meta name="description"
+    content="Escucha After Taste, el nuevo lanzamiento de Dei V, en todas las plataformas digitales.">
 
-    <meta
-        name="robots"
-        content="index, follow, max-image-preview:large"
-    >
+  <meta name="robots" content="index, follow">
 
-    <link
-        rel="canonical"
-        href="https://deivoficial.com/"
-    >
+  <meta name="theme-color" content="#19130d">
 
+  <link rel="canonical" href="https://deivoficial.com/">
 
-    <!-- ========================================
-         FAVICON
-    ========================================= -->
+  <!-- OPEN GRAPH / WHATSAPP / FACEBOOK -->
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="assets/favicon.png"
-    >
+  <meta property="og:url" content="https://deivoficial.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dei V">
+  <meta property="og:locale" content="es_PR">
 
-    <link
-        rel="apple-touch-icon"
-        href="assets/favicon.png"
-    >
+  <meta property="og:title" content="After Taste – Dei V">
 
+  <meta property="og:description"
+    content="Escucha After Taste, el nuevo lanzamiento de Dei V.">
 
-    <!-- ========================================
-         OPEN GRAPH
-         WhatsApp / Facebook / Instagram / etc.
-    ========================================= -->
+  <meta property="og:image"
+    content="https://deivoficial.com/img/og-aftertaste.jpg?v=20261210-01">
 
-    <meta
-        property="og:type"
-        content="website"
-    >
+  <meta property="og:image:secure_url"
+    content="https://deivoficial.com/img/og-aftertaste.jpg?v=20261210-01">
 
-    <meta
-        property="og:title"
-        content="Flavorz Pack — Dei V"
-    >
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="After Taste – Dei V">
 
-    <meta
-        property="og:description"
-        content="Escucha Flavorz Pack de Dei V. Disponible ahora en tu plataforma de música favorita."
-    >
+  <!-- TWITTER / X -->
 
-    <meta
-        property="og:url"
-        content="https://deivoficial.com/"
-    >
+  <meta name="twitter:card" content="summary_large_image">
 
-    <meta
-        property="og:image"
-        content="https://deivoficial.com/assets/og-share.jpg"
-    >
+  <meta name="twitter:title" content="After Taste – Dei V">
 
-    <meta
-        property="og:image:secure_url"
-        content="https://deivoficial.com/assets/og-share.jpg"
-    >
+  <meta name="twitter:description"
+    content="Escucha After Taste, el nuevo lanzamiento de Dei V.">
 
-    <meta
-        property="og:image:type"
-        content="image/jpeg"
-    >
+  <meta name="twitter:image"
+    content="https://deivoficial.com/img/og-aftertaste.jpg?v=20261210-01">
 
-    <meta
-        property="og:image:width"
-        content="1200"
-    >
+  <!-- FAVICON -->
 
-    <meta
-        property="og:image:height"
-        content="1200"
-    >
+  <link rel="icon" type="image/png"
+    href="img/favicon-aftertaste.png?v=20261210-01">
 
-    <meta
-        property="og:image:alt"
-        content="Flavorz Pack de Dei V"
-    >
+  <link rel="apple-touch-icon"
+    href="img/favicon-aftertaste.png?v=20261210-01">
 
-    <meta
-        property="og:site_name"
-        content="Dei V"
-    >
+  <!-- TIPOGRAFÍA -->
 
-    <meta
-        property="og:locale"
-        content="es_LA"
-    >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- ========================================
-         X / TWITTER
-    ========================================= -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,800&display=swap"
+    rel="stylesheet">
 
-    <meta
-        name="twitter:card"
-        content="summary_large_image"
-    >
+  <!-- PRELOAD DE IMÁGENES -->
 
-    <meta
-        name="twitter:title"
-        content="Flavorz Pack — Dei V"
-    >
+  <link rel="preload" as="image"
+    href="img/bg-desktop.webp?v=20261210-01"
+    media="(min-width: 769px)">
 
-    <meta
-        name="twitter:description"
-        content="Escucha Flavorz Pack de Dei V. Disponible ahora en tu plataforma de música favorita."
-    >
+  <link rel="preload" as="image"
+    href="img/bg-mobile.webp?v=20261210-01"
+    media="(max-width: 768px)">
 
-    <meta
-        name="twitter:image"
-        content="https://deivoficial.com/assets/og-share.jpg"
-    >
+  <link rel="preload" as="image"
+    href="img/logo-aftertaste.png?v=20261210-01">
 
-    <meta
-        name="twitter:image:alt"
-        content="Flavorz Pack de Dei V"
-    >
+  <link rel="preload" as="image"
+    href="img/cover-aftertaste.webp?v=20261210-01">
 
+  <!-- CSS -->
 
-    <!-- ========================================
-         NAVEGADOR
-    ========================================= -->
+  <link rel="stylesheet"
+    href="css/plataformas.css?v=20261210-01">
 
-    <meta
-        name="theme-color"
-        content="#006DDA"
-    >
+  <!-- DATOS ESTRUCTURADOS -->
 
-    <meta
-        name="color-scheme"
-        content="dark"
-    >
-
-
-    <!-- ========================================
-         GOOGLE FONTS
-    ========================================= -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <!-- ========================================
-         DATOS ESTRUCTURADOS
-    ========================================= -->
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "MusicGroup",
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://deivoficial.com/#artist",
         "name": "Dei V",
         "url": "https://deivoficial.com/",
+        "jobTitle": "Musical Artist",
         "sameAs": [
-            "https://www.facebook.com/deivpr/",
-            "https://www.instagram.com/deivpr/?hl=es",
-            "https://x.com/Deivpr?lang=es",
-            "https://www.youtube.com/channel/UCiiB0KbPaRw8VpbP72U6Llg",
-            "https://www.tiktok.com/@deivpr?lang=es"
+          "https://www.facebook.com/deivpr/",
+          "https://www.instagram.com/deivpr/",
+          "https://www.tiktok.com/@deivpr",
+          "https://x.com/Deivpr",
+          "https://www.youtube.com/channel/UCiiB0KbPaRw8VpbP72U6Llg"
         ]
-    }
-    </script>
+      },
+      {
+        "@type": "MusicAlbum",
+        "@id": "https://deivoficial.com/#aftertaste",
+        "name": "After Taste",
+        "url": "https://deivoficial.com/",
+        "description": "Nuevo lanzamiento musical de Dei V.",
+        "image": "https://deivoficial.com/img/og-aftertaste.jpg?v=20261210-01",
+        "byArtist": {
+          "@id": "https://deivoficial.com/#artist"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "name": "Dei V",
+        "url": "https://deivoficial.com/",
+        "inLanguage": "es"
+      }
+    ]
+  }
+  </script>
 
-
-    <!-- ========================================
-         CSS
-    ========================================= -->
-
-    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="site">
+  <!-- CONTENIDO PRINCIPAL -->
 
-        <!-- HERO / MAIN CONTENT -->
-        <section class="hero">
-        <!-- Dulces flotantes decorativos -->
-        <div class="floating-candies" aria-hidden="true">
-            <img class="candy candy--lollipop-pink" src="assets/candies/lollipop-pink.webp" alt="" draggable="false">
-            <img class="candy candy--licorice-cross" src="assets/candies/licorice-cross.webp" alt="" draggable="false">
-            <img class="candy candy--licorice-chocolate" src="assets/candies/licorice-chocolate.webp" alt="" draggable="false">
-            <img class="candy candy--lollipop-green" src="assets/candies/lollipop-green.webp" alt="" draggable="false">
-            <img class="candy candy--chocolate-shards" src="assets/candies/chocolate-shards.webp" alt="" draggable="false">
-            <img class="candy candy--chocolate-bar" src="assets/candies/chocolate-bar.webp" alt="" draggable="false">
-        </div>
+  <main class="container">
 
+    <!-- LOGO -->
 
-            <!-- Header -->
-            <header class="header">
+    <header class="title">
+      <h1>
+        <img
+          class="title-logo"
+          src="img/logo-aftertaste.png?v=20261210-01"
+          alt="After Taste – Dei V">
+      </h1>
+    </header>
 
-                <a href="#" class="brand" aria-label="Flavorz Pack">
-                    <img
-                        src="assets/logo.svg"
-                        alt="Flavorz Pack"
-                    >
-                </a>
+    <!-- PORTADA -->
 
-                <nav class="socials socials--desktop" aria-label="Redes sociales">
+    <div class="cover">
+      <img
+        src="img/cover-aftertaste.webp?v=20261210-01"
+        alt="Portada de After Taste – Dei V"
+        fetchpriority="high"
+        onerror="this.hidden=true; this.parentElement.classList.add('pending')">
+    </div>
 
-                    <a
-                        href="https://www.facebook.com/deivpr/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Facebook"
-                    >
-                        <img src="assets/icons/facebook.svg" alt="">
-                    </a>
+    <!-- PLATAFORMAS -->
 
-                    <a
-                        href="https://www.instagram.com/deivpr?utm_source=ig_web_button_share_sheet&vrfl=ZDNlZDc0MzIxNw=="
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                    >
-                        <img src="assets/icons/instagram.svg" alt="">
-                    </a>
+    <div class="platforms">
 
-                    <a
-                        href="https://x.com/Deivpr?lang=es"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="X"
-                    >
-                        <img src="assets/icons/x.svg" alt="">
-                    </a>
+      <!-- APPLE MUSIC -->
 
-                    <a
-                        href="https://www.youtube.com/channel/UCiiB0KbPaRw8VpbP72U6Llg"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="YouTube"
-                    >
-                        <img src="assets/icons/youtube.svg" alt="">
-                    </a>
+      <a href="https://music.apple.com/us/album/aftertaste/6844774593" class="platform-btn"
+        aria-label="Apple Music" target="_blank">
+        <span class="label">APPLE MUSIC</span>
+        <span class="icon">
+          <img src="img/apple.svg?v=20261210-01" alt="">
+        </span>
+      </a>
 
-                    <a
-                        href="https://www.tiktok.com/@deivpr?lang=es"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="TikTok"
-                    >
-                        <img src="assets/icons/tiktok.svg" alt="">
-                    </a>
+      <!-- SPOTIFY -->
 
-                </nav>
+      <a href="https://open.spotify.com/album/0oE8B3gXausiohnGVUP7Tz?si=thqyOKt8Q8iCvOlrIv6T8w" class="platform-btn"
+        aria-label="Spotify" target="_blank">
+        <span class="label">SPOTIFY</span>
+        <span class="icon">
+          <img src="img/spotify.svg?v=20261210-01" alt="">
+        </span>
+      </a>
 
-            </header>
+      <!-- AMAZON MUSIC -->
 
+      <a href="https://music.amazon.com/albums/B0HV9K7XXS?ref=dm_sh_D8sf3YPdI6aXpsNyQ0p9GsuCJ" class="platform-btn"
+        aria-label="Amazon Music" target="_blank">
+        <span class="label">AMAZON MUSIC</span>
+        <span class="icon">
+          <img src="img/amazon.svg?v=20261210-01" alt="">
+        </span>
+      </a>
 
-            <!-- Main -->
-            <div class="hero__content">
+      <!-- PANDORA -->
 
-                <div class="cover">
-                    <img
-                        src="assets/cover.webp"
-                        alt="Flavorz Pack — Dei V"
-                    >
-                </div>
+      <a href="https://www.pandora.com/artist/dei-5/aftertaste/ALqlzPjfb3m5V2Z?part=ug-desktop&corr=179278671591264440" class="platform-btn"
+        aria-label="Pandora" target="_blank">
+        <span class="label">PANDORA</span>
+        <span class="icon">
+          <img src="img/pandora.svg?v=20261210-01" alt="">
+        </span>
+      </a>
 
-                <h1 class="seo-title">
-    Dei V — Flavorz Pack
-</h1>
+      <!-- SOUNDCLOUD -->
 
+      <a href="https://soundcloud.com/dei-v/sets/aftertaste-273585172?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" class="platform-btn"
+        aria-label="SoundCloud" target="_blank">
+        <span class="label">SOUNDCLOUD</span>
+        <span class="icon">
+          <img src="img/soundcloud.svg?v=20261210-01" alt="">
+        </span>
+      </a>
 
-                <!-- PLATFORMS -->
-                <div class="platforms">
-    <picture class="platforms__art">
-        <source media="(max-width: 767px)" srcset="assets/platforms-mobile.webp">
-        <img src="assets/platforms-desktop.webp" alt="" aria-hidden="true">
-    </picture>
-    <img class="platforms__listen" src="assets/icons/listen-now.svg" alt="Listen Now">
+      <!-- DEEZER -->
 
-    <a href="https://open.spotify.com/prerelease/6AQ8wvpbp5TExRMlJCsO97?si=N_1-4akNSmSOIgYqUFeRNA&utm_source=copy-link" target="_blank" class="platform" data-platform="spotify" aria-label="Spotify">
-        <img src="assets/icons/spotify.svg" alt="Spotify">
+      <a href="https://link.deezer.com/s/35cyKawmIrLE0mWvrIu2x" class="platform-btn"
+        aria-label="Deezer" target="_blank">
+        <span class="label">DEEZER</span>
+        <span class="icon">
+          <img src="img/deezer.svg?v=20261210-01" alt="">
+        </span>
+      </a>
+
+      <!-- TIDAL 
+
+      <a href="#" class="platform-btn"
+        aria-label="Tidal" target="_blank">
+        <span class="label">TIDAL</span>
+        <span class="icon">
+          <img src="img/tidal.svg?v=20261210-01" alt="">
+        </span>
+      </a>-->
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <!-- PRIVACY POLICY -->
+
+    <a class="privacy"
+      href="https://rimas.trusthub.com/privacy"
+      target="_blank"
+      rel="noopener noreferrer">
+      Privacy Policy
     </a>
 
-    <a href="https://music.apple.com/us/album/flavorz-pack/6820239289" target="_blank" class="platform" data-platform="apple" aria-label="Apple Music">
-        <img src="assets/icons/apple-music.svg" alt="Apple Music">
-    </a>
+    <!-- REDES SOCIALES -->
 
-    <a href="https://music.amazon.com/albums/B0HM99FFKB?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&ref=dm_sh_emx2Fr0h3MeRQgg9iJ0wAc2Ah" target="_blank" class="platform" data-platform="amazon" aria-label="Amazon Music">
-        <img src="assets/icons/amazon-music.svg" alt="Amazon Music">
-    </a>
+    <div class="socials">
 
-    <a href="https://on.soundcloud.com/Y2YmOSw64uLjB8ziaI" target="_blank" class="platform" data-platform="soundcloud" aria-label="SoundCloud">
-        <img src="assets/icons/soundcloud.svg" alt="SoundCloud">
-    </a>
+      <a href="https://www.facebook.com/deivpr/"
+        aria-label="Facebook"
+        target="_blank"
+        rel="noopener noreferrer">
+        <img src="img/facebook.svg?v=20261210-01" alt="Facebook">
+      </a>
 
-    <a href="https://www.deezer.com/es/album/1116300262" target="_blank" class="platform" data-platform="deezer" aria-label="Deezer">
-        <img src="assets/icons/deezer.svg" alt="Deezer">
-    </a>
+      <a href="https://www.instagram.com/deivpr/"
+        aria-label="Instagram"
+        target="_blank"
+        rel="noopener noreferrer">
+        <img src="img/instagram.svg?v=20261210-01" alt="Instagram">
+      </a>
 
-    <a href="https://tidal.com/album/568051208" target="_blank" class="platform" data-platform="tidal" aria-label="Tidal">
-        <img src="assets/icons/tidal.svg" alt="Tidal">
-    </a>
+      <a href="https://www.tiktok.com/@deivpr"
+        aria-label="TikTok"
+        target="_blank"
+        rel="noopener noreferrer">
+        <img src="img/tiktok.svg?v=20261210-01" alt="TikTok">
+      </a>
 
-</div>
+      <a href="https://x.com/Deivpr"
+        aria-label="X"
+        target="_blank"
+        rel="noopener noreferrer">
+        <img src="img/x.svg?v=20261210-01" alt="X">
+      </a>
 
-            </div>
+      <a href="https://www.youtube.com/channel/UCiiB0KbPaRw8VpbP72U6Llg"
+        aria-label="YouTube"
+        target="_blank"
+        rel="noopener noreferrer">
+        <img src="img/youtube.svg?v=20261210-01" alt="YouTube">
+      </a>
 
-        </section>
+    </div>
 
-
-       
-
-
-        <!-- FOOTER -->
-        <footer class="footer">
-
-            <nav class="socials socials--mobile" aria-label="Redes sociales">
-
-                <a
-                    href="https://www.facebook.com/deivpr/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                >
-                    <img src="assets/icons/facebook.svg" alt="">
-                </a>
-
-                <a
-                    href="https://www.instagram.com/deivpr/?hl=es"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                >
-                    <img src="assets/icons/instagram.svg" alt="">
-                </a>
-
-                <a
-                    href="https://x.com/Deivpr?lang=es"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X"
-                >
-                    <img src="assets/icons/x.svg" alt="">
-                </a>
-
-                <a
-                    href="https://www.youtube.com/channel/UCiiB0KbPaRw8VpbP72U6Llg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="YouTube"
-                >
-                    <img src="assets/icons/youtube.svg" alt="">
-                </a>
-
-                <a
-                    href="https://www.tiktok.com/@deivpr?lang=es"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="TikTok"
-                >
-                    <img src="assets/icons/tiktok.svg" alt="">
-                </a>
-
-            </nav>
-
-            <a
-                class="privacy"
-                href="https://rimas.trusthub.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Privacy Policy
-            </a>
-
-        </footer>
-
-    </main>
-
-
-    <script src="main.js"></script>
+  </footer>
 
 </body>
+
 </html>

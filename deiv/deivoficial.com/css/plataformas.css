@@ -1,0 +1,346 @@
+/* ========================================
+   01. VARIABLES
+======================================== */
+
+:root {
+    --color-text: #e8cc98;
+    --color-accent: #c5a36c;
+    --color-dark: #241a10;
+
+    --filter-light: brightness(0) saturate(100%)
+                    invert(88%) sepia(25%)
+                    saturate(650%) hue-rotate(340deg);
+
+    --filter-dark: brightness(0) saturate(100%)
+                   invert(9%) sepia(25%)
+                   saturate(1100%) hue-rotate(350deg);
+}
+
+
+/* ========================================
+   02. RESET Y CONFIGURACIÓN GENERAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    background: #000;
+}
+
+body {
+    min-height: 100svh;
+    background: #000 url('../img/bg-desktop.webp?v=20261210-01') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    font-family: Montserrat, sans-serif;
+    color: #fff;
+}
+
+
+/* ========================================
+   03. CONTENEDOR PRINCIPAL
+======================================== */
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+
+/* ========================================
+   04. LOGO
+======================================== */
+
+.title {
+    width: min(320px, 60vw);
+}
+
+.title-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    
+}
+
+
+/* ========================================
+   05. PORTADA
+======================================== */
+
+.cover {
+    width: min(35vh, 80vw);
+    aspect-ratio: 1;
+    margin: clamp(8px, 2.5vh, 25px) 0;
+    overflow: hidden;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover.pending {
+    background: #ffffff12;
+    border: 1px dashed #ffffff44;
+}
+
+.cover.pending::after {
+    content: 'AFTER TASTE';
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 20px;
+    color: #ffffff66;
+}
+
+
+/* ========================================
+   06. PLATAFORMAS
+======================================== */
+
+.platforms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: min(100%, 1000px);
+    gap: 18px 24px;
+}
+
+.platform-btn {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 2vw, 28px);
+
+    padding: 12px 24px;
+    min-height: 52px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    font-family: Montserrat, sans-serif;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.02em;
+
+    color: var(--color-text);
+    text-decoration: none;
+
+    transition: color .25s ease,
+                transform .25s ease;
+
+                flex: 0 0 calc((100% - 72px) / 4);
+white-space: nowrap;
+}
+
+
+/* Forma inclinada */
+
+.platform-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    border: 1px solid var(--color-accent);
+    background: rgba(197, 163, 108, 0.06);
+
+    transform: skewX(-12deg);
+
+    transition: background .25s ease;
+}
+
+
+/* Iconos de plataformas */
+
+.platform-btn .icon {
+    display: grid;
+    place-items: center;
+
+    width: 26px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+}
+
+.platform-btn .icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: var(--filter-light);
+    transition: filter .25s ease;
+}
+
+
+/* ========================================
+   07. INTERACCIONES
+======================================== */
+
+/* Hover en dispositivos con mouse */
+
+@media (hover: hover) {
+
+    .platform-btn:hover {
+        color: var(--color-dark);
+        transform: translateY(-2px);
+    }
+
+    .platform-btn:hover::before {
+        background: var(--color-accent);
+    }
+
+    .platform-btn:hover .icon img {
+        filter: var(--filter-dark);
+    }
+
+}
+
+
+/* Interacción táctil y navegación por teclado */
+
+.platform-btn:active,
+.platform-btn:focus-visible {
+    color: var(--color-dark);
+}
+
+.platform-btn:active::before,
+.platform-btn:focus-visible::before {
+    background: var(--color-accent);
+}
+
+.platform-btn:active .icon img,
+.platform-btn:focus-visible .icon img {
+    filter: var(--filter-dark);
+}
+
+
+/* ========================================
+   08. FOOTER
+======================================== */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+}
+
+
+/* Privacy Policy */
+
+.privacy {
+    color: var(--color-accent);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.privacy:hover {
+    text-decoration: underline;
+}
+
+
+/* Redes sociales */
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.socials img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: var(--filter-light);
+}
+
+
+/* ========================================
+   09. RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .platforms {
+        width: min(95%, 480px);
+        gap: 14px 18px;
+    }
+
+    .platform-btn {
+        flex: 0 0 calc((100% - 18px) / 2);
+    }
+
+}
+
+
+/* ========================================
+   10. RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+   body {
+    background-image: url('../img/bg-mobile.webp?v=20261210-01');
+}
+
+    .title {
+        width: min(300px, 75vw);
+    }
+
+    .platforms {
+    width: min(95%, 420px);
+    gap: 12px 16px;
+}
+
+.platform-btn {
+    flex: 0 0 calc((100% - 16px) / 2);
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: clamp(10px, 2.7vw, 13px);
+    gap: 8px;
+}
+    .platform-btn .icon {
+        width: 22px;
+    }
+
+    .footer {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .privacy {
+        font-size: 11px;
+    }
+
+    .socials {
+        gap: 12px;
+    }
+
+    .socials img {
+        width: 18px;
+        height: 18px;
+    }
+
+}
