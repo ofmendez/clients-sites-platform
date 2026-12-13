@@ -307,9 +307,8 @@ const tourDatesLATAM = [
     date: "DEC 12",
     city: "SANTO DOMINGO, RD",
     venue: "Festival Presidente",
-    status: "tickets",
-    url: "https://festivalpresidente.tuboleta.com.do/eventperformances.asp?evt=952",
-    labelStatus: "newdate"
+    status: "soldout",
+    labelStatus: "soldout"
   }
 ];
 
