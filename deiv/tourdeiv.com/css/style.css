@@ -1,0 +1,1176 @@
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --flavorz-green: #c6d92b;
+    --flavorz-burgundy: #79283f;
+    --flavorz-pink: #ff2385;
+    --flavorz-cream: #fff5df;
+    --font-primary: 'Poppins', sans-serif;
+
+    --loader-transition: 0.8s;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: #030618;
+}
+
+body.is-loading {
+    overflow: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================
+   LOADER
+========================= */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--flavorz-burgundy);
+    overflow: hidden;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity var(--loader-transition) ease,
+        visibility var(--loader-transition) ease;
+}
+
+#loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================
+   SPIRAL BACKGROUND
+========================= */
+
+.loader-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* =========================
+   LOADER GRADIENT
+========================= */
+
+#loader::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(121, 40, 63, 0.15) 60%,
+        rgba(121, 40, 63, 0.65) 80%,
+        var(--flavorz-burgundy) 100%
+    );
+
+    pointer-events: none;
+}
+
+#loader-spiral {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 150vmax;
+    height: 150vmax;
+
+    animation: spiralRotate 16s linear infinite;
+
+    will-change: transform;
+}
+
+@keyframes spiralRotate {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+
+}
+
+
+/* =========================
+   LOADER GRAIN
+========================= */
+
+#loader::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+
+    background-size: 180px 180px;
+    background-repeat: repeat;
+
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+
+    pointer-events: none;
+}
+
+/* =========================
+   LOADER CONTENT
+========================= */
+
+.loader-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.loader-logo {
+    width: clamp(240px, 25vw, 460px);
+    height: auto;
+
+    filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.3));
+
+    animation: logoFloat 3s ease-in-out infinite;
+
+    will-change: transform;
+}
+
+@keyframes logoFloat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+
+}
+
+
+/* =========================
+   LOADER TEXT
+========================= */
+
+.loader-text {
+    position: absolute;
+    bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    width: 100%;
+
+    color: var(--flavorz-green);
+
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 3px;
+    text-align: center;
+
+    padding: 0 20px;
+
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.loader-text span {
+    animation: loadingDots 1s ease-in-out infinite;
+}
+
+@keyframes loadingDots {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+
+}
+
+
+/* =========================
+   MAIN WEBSITE
+========================= */
+
+#website {
+    min-height: 100svh;
+    opacity: 0;
+
+    transition: opacity 0.8s ease;
+}
+
+body.is-ready #website {
+    opacity: 1;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .loader-logo {
+        width: 65vw;
+        max-width: 350px;
+    }
+
+    .loader-text {
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    #loader::before {
+        background: linear-gradient(
+            to bottom,
+            transparent 50%,
+            rgba(121, 40, 63, 0.2) 65%,
+            rgba(121, 40, 63, 0.75) 85%,
+            var(--flavorz-burgundy) 100%
+        );
+    }
+
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #loader-spiral {
+        animation: none;
+        transform: translate(-50%, -50%);
+    }
+
+    .loader-logo,
+    .loader-text span {
+        animation: none;
+    }
+
+}
+
+
+/* =========================
+   MAIN WEBSITE
+========================= */
+
+html,
+body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+#website {
+    position: relative;
+
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #151d32;
+}
+
+
+/* =========================
+   SCENE
+========================= */
+
+#scene {
+    --scene-ratio: 2.086;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: calc(100dvh * var(--scene-ratio));
+    height: auto;
+
+    aspect-ratio: var(--scene-ratio);
+
+    transform: translate(-50%, -50%);
+
+    container-type: inline-size;
+
+    z-index: 1;
+}
+
+
+/* =========================
+   SCENE BACKGROUND
+========================= */
+
+.scene-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.scene-background img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =========================
+   TOUR LOGO
+========================= */
+
+.tour-logo {
+    position: absolute;
+
+    top: 2%;
+    left: 50.4%;
+
+    width: 16%;
+    height: auto;
+
+    transform: translateX(-50%);
+
+    filter: drop-shadow(
+        0 5px 3px rgba(0, 0, 0, 0.5)
+    );
+
+    z-index: 4;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* =========================
+   TOUR BOARD MASK
+========================= */
+
+.tour-mask {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    -webkit-mask-image: url("../assets/masks/board-desktop.svg");
+    mask-image: url("../assets/masks/board-desktop.svg");
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    mask-mode: alpha;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+/* =========================
+   TOUR BOARD
+========================= */
+
+#tour-board {
+    position: absolute;
+
+    top: 17.5%;
+    left: 36.4%;
+
+    width: 28.1%;
+    height: 58.8%;
+
+    z-index: 2;
+    pointer-events: auto;
+}
+
+#tour-scroll {
+    width: 100%;
+    height: 100%;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+#tour-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+#tour-dates {
+    width: 100%;
+    min-height: 100%;
+
+    box-sizing: border-box;
+
+    padding: 5cqw 1cqw 3cqw;
+}
+
+
+/* =========================
+   REGION SELECTORS
+========================= */
+
+#tour-regions {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.regions-svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    pointer-events: none;
+}
+
+.regions-desktop {
+    display: block;
+}
+
+.regions-mobile {
+    display: none;
+}
+
+
+/* =========================
+   REGION BUTTONS
+========================= */
+
+.region-hit {
+    fill: #ffffff;
+    stroke: none;
+    opacity: 0;
+    cursor: pointer;
+    pointer-events: fill;
+    outline: none;
+    filter: url(#region-glow-desktop);
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.3s ease;
+}
+
+.region-hit.is-active {
+    opacity: 1;
+    animation: regionGlow 2s ease-in-out infinite;
+}
+
+@keyframes regionGlow {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .region-hit:not(.is-active):hover { opacity: 0.85; }
+}
+
+.region-hit:focus-visible { opacity: 1; }
+
+
+/* =========================
+   FOOTER GRADIENT
+========================= */
+
+.footer-gradient {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 18%;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(10, 15, 35, 0.15) 35%,
+        rgba(10, 15, 35, 0.75) 100%
+    );
+
+    mix-blend-mode: multiply;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+#site-footer {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 32px;
+
+    padding-bottom: calc(
+        22px + env(safe-area-inset-bottom, 0px)
+    );
+
+    z-index: 6;
+
+    pointer-events: none;
+}
+
+#site-footer a {
+    color: #ffffff;
+    text-decoration: none;
+
+    pointer-events: auto;
+
+    transition: opacity 0.25s ease;
+}
+
+.privacy-link {
+    font-family: var(--font-primary);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+}
+
+.social-links svg {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+}
+
+@media (hover: hover) {
+
+    #site-footer a:hover {
+        opacity: 0.65;
+    }
+
+}
+
+
+/* =========================
+   MOBILE / PORTRAIT
+========================= */
+
+@media (orientation: portrait) {
+    #scene {
+        --scene-ratio: 0.45;
+        width: min(100vw, calc(100dvh * 0.60));
+        height: auto;
+        aspect-ratio: var(--scene-ratio);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .tour-mask {
+        -webkit-mask-image: url("../assets/masks/board-mobile.svg");
+        mask-image: url("../assets/masks/board-mobile.svg");
+    }
+
+    .regions-desktop { display: none; }
+    .regions-mobile { display: block; }
+
+    .region-hit { filter: url(#region-glow-mobile); }
+    .region-hit.is-active {
+        opacity: 1;
+        animation: regionGlowMobile 2s ease-in-out infinite;
+    }
+
+    .tour-logo {
+        top: 16%;
+        left: 50%;
+        width: 53%;
+    }
+
+    #tour-board {
+        top: 25.2%;
+        left: 18.6%;
+        width: 62.8%;
+        height: 50.4%;
+    }
+
+    #tour-dates { padding: 23cqw 2cqw 17cqw; }
+
+    .footer-gradient { height: 12%; }
+
+    #site-footer {
+        flex-direction: column-reverse;
+        gap: 5px;
+        padding: 8px 20px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .social-links { gap: 20px; }
+    .social-links svg { width: 19px; height: 19px; }
+    .privacy-link { font-size: 10px; }
+}
+
+@keyframes regionGlowMobile {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .region-hit.is-active {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+
+
+/* =========================
+   TOUR DATES STYLES
+========================= */
+
+#tour-dates {
+    --tour-color: #600200;
+    color: var(--tour-color);
+}
+
+
+/* TOUR ROW */
+
+.tour-row {
+    display: grid;
+
+    grid-template-columns:
+        3.4cqw
+        minmax(0, 1fr)
+        7cqw;
+
+    align-items: center;
+
+    gap: 0.8cqw;
+
+    padding: 1.1cqw 0.4cqw;
+
+    border-bottom: 1px dashed rgba(96, 2, 0, 0.65);
+}
+
+
+/* DATE */
+
+.tour-date {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.tour-day {
+    font-size: 2.1cqw;
+    font-weight: 800;
+
+    line-height: 0.95;
+}
+
+.tour-month {
+    font-size: 1.05cqw;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+
+/* CITY AND VENUE */
+
+.tour-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.1cqw;
+
+    text-transform: uppercase;
+}
+
+.tour-city {
+    font-size: 1.12cqw;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+.tour-venue {
+    font-size: 0.82cqw;
+    font-weight: 400;
+
+    line-height: 1.3;
+}
+
+
+/* BUTTONS */
+
+.tour-button {
+    display: block;
+
+    width: 100%;
+
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tour-button img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.tour-button-tickets {
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.tour-button-disabled {
+    cursor: default;
+    pointer-events: none;
+}
+
+
+/* BUTTON INTERACTION */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .tour-button-tickets:hover {
+        transform: scale(1.06);
+
+        filter: brightness(1.12);
+    }
+
+}
+
+.tour-button-tickets:active {
+    transform: scale(0.96);
+}
+
+
+/* EMPTY REGION */
+
+.tour-empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 0.4cqw;
+
+    padding: 3cqw 0;
+}
+
+.tour-empty strong {
+    font-size: 2cqw;
+    font-weight: 800;
+}
+
+.tour-empty span {
+    font-size: 1cqw;
+    font-weight: 500;
+}
+
+
+/* =========================
+   TOUR DATES MOBILE
+========================= */
+
+@media (orientation: portrait) {
+
+    .tour-row {
+
+        grid-template-columns:
+            9cqw
+            minmax(0, 1fr)
+            17cqw;
+
+        gap: 2cqw;
+
+        padding: 3cqw 0.5cqw;
+    }
+
+    .tour-day {
+        font-size: 6cqw;
+    }
+
+    .tour-month {
+        font-size: 3cqw;
+    }
+
+    .tour-info {
+        gap: 0.3cqw;
+    }
+
+    .tour-city {
+        font-size: 3.1cqw;
+    }
+
+    .tour-venue {
+        font-size: 2.4cqw;
+    }
+
+    .tour-empty {
+        gap: 1cqw;
+
+        padding: 12cqw 0;
+    }
+
+    .tour-empty strong {
+        font-size: 5.5cqw;
+    }
+
+    .tour-empty span {
+        font-size: 3cqw;
+    }
+
+}
+
+
+/* =========================
+   REGION HINT
+========================= */
+
+#region-hint {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transform: translate(-50%, -100%);
+
+    z-index: 7;
+
+    pointer-events: none;
+    user-select: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+#region-hint.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* HINT LABEL */
+
+.region-hint-label {
+    position: relative;
+
+    padding: 0.5cqw 1.2cqw;
+
+    border-radius: 100px;
+
+    background: linear-gradient(
+        180deg,
+        #ff85bd 0%,
+        #ff2385 45%,
+        #c41460 100%
+    );
+
+    border: 1px solid #ffb4d5;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,0.5),
+        0 3px 0 #951044,
+        0 5px 12px rgba(0,0,0,0.3);
+
+    color: #ffffff;
+
+    font-family: var(--font-primary);
+    font-size: 0.85cqw;
+    font-weight: 800;
+    font-style: italic;
+
+    white-space: nowrap;
+
+    text-shadow: 0 1px 2px #600200;
+}
+
+
+/* LABEL ARROW */
+
+.region-hint-label::after {
+    content: "";
+
+    position: absolute;
+
+    top: 100%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-left: 0.4cqw solid transparent;
+    border-right: 0.4cqw solid transparent;
+    border-top: 0.5cqw solid #c41460;
+}
+
+
+/* ANIMATED HAND */
+
+.region-hint-hand {
+    margin-top: 0.6cqw;
+
+    font-size: 2.4cqw;
+    line-height: 1;
+
+    filter: drop-shadow(
+        0 3px 3px rgba(0,0,0,0.35)
+    );
+}
+
+#region-hint.is-visible .region-hint-hand {
+    animation: hintTap 0.9s ease-in-out infinite;
+}
+
+@keyframes hintTap {
+
+    0%, 100% {
+        transform: translateY(-5px);
+    }
+
+    50% {
+        transform: translateY(5px) scale(0.92);
+    }
+
+}
+
+
+/* =========================
+   REGION HINT MOBILE
+========================= */
+
+@media (orientation: portrait) {
+
+    .region-hint-label {
+        font-size: 2.7cqw;
+
+        padding: 1.5cqw 3.5cqw;
+    }
+
+    .region-hint-label::after {
+        border-left-width: 1.3cqw;
+        border-right-width: 1.3cqw;
+        border-top-width: 1.5cqw;
+    }
+
+    .region-hint-hand {
+        font-size: 8cqw;
+
+        margin-top: 2cqw;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #region-hint.is-visible .region-hint-hand {
+        animation: none;
+    }
+
+}
+
+
+
+/* =========================
+   SUBSCRIBE BUTTON
+========================= */
+
+.tour-empty span {
+    max-width: 85%;
+    line-height: 1.4;
+}
+
+.tour-button-subscribe {
+    width: 9cqw;
+
+    margin-top: 0.8cqw;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .tour-button-subscribe:hover {
+        transform: scale(1.06);
+        filter: brightness(1.12);
+    }
+
+}
+
+.tour-button-subscribe:active {
+    transform: scale(0.96);
+}
+
+
+/* SUBSCRIBE MOBILE */
+
+@media (orientation: portrait) {
+
+    .tour-button-subscribe {
+        width: 28cqw;
+
+        margin-top: 2.5cqw;
+    }
+
+}
+
+
+
+/* =========================
+   LATAM FLAGS
+========================= */
+
+.tour-flags {
+    display: block;
+    width: 85%;
+    height: auto;
+    margin-top: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (orientation: portrait) {
+
+    .tour-flags {
+        width: 95%;
+        margin-top: 4cqw;
+    }
+
+}

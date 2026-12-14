@@ -343,4 +343,61 @@ white-space: nowrap;
         height: 18px;
     }
 
+}/* =========================
+   TOUR DATES FLOATING BUTTON
+========================= */
+
+.tour-floating-button {
+    position: fixed;
+    top: 20%;
+    right: 0;
+
+    width: 130px;
+
+    display: block;
+    z-index: 999;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition: transform 0.3s ease,
+                filter 0.3s ease;
+}
+
+.tour-floating-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* HOVER DESKTOP */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .tour-floating-button:hover {
+        transform: scale(1.08) rotate(-5deg);
+        filter: brightness(1.1);
+    }
+
+}
+
+.tour-floating-button:active {
+    transform: scale(0.95);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .tour-floating-button {
+        width: 100px;
+        top: 20%;
+        right: 0;
+    }
+
 }
