@@ -9,96 +9,96 @@ const tourDates = [
         region: "USA",
         city: "Dallas, TX",
         venue: "House of Blues",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/0C00658AB4FF8303"
     },
     {
         date: "2027-03-03",
         region: "USA",
         city: "Houston, TX",
         venue: "House of Blues Houston",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/3A006589CAB1F95F"
     },
     {
         date: "2027-03-07",
         region: "USA",
         city: "Los Angeles, CA",
         venue: "The Wiltern",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/0900658ACF576AE9"
     },
     {
         date: "2027-03-11",
         region: "USA",
         city: "Chicago, IL",
         venue: "Aragon Ballroom",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/040065841BB1BB91"
     },
     {
         date: "2027-03-19",
         region: "USA",
         city: "Silver Spring, MD",
         venue: "The Fillmore Silver Spring",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/15006588AF1D5CE2"
     },
     {
         date: "2027-03-17",
         region: "USA",
         city: "Philadelphia, PA",
         venue: "The Fillmore Philadelphia",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/02006588E199F4A9"
     },
     {
         date: "2027-03-13",
         region: "USA",
         city: "New York, NY",
         venue: "United Palace Theater",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/0000658A068191CB"
     },
     {
         date: "2027-03-20",
         region: "USA",
         city: "Wallingford, CT",
         venue: "The Dome at Oakdale",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/1D006588F9C67CF8"
     },
     {
         date: "2027-03-21",
         region: "USA",
         city: "Boston, MA",
         venue: "House of Blues Boston",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/01006587DBC5CAAC"
     },
     {
         date: "2027-03-25",
         region: "USA",
         city: "Hollywood, FL",
         venue: "Hard Rock Live Hollywood",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/0D006587CE348DD4"
     },
     {
         date: "2027-03-26",
         region: "USA",
         city: "Orlando, FL",
         venue: "Hard Rock Live",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/220065870C945D7B"
     },
     {
         date: "2027-03-27",
         region: "USA",
         city: "Atlanta, GA",
         venue: "Coca-Cola Roxy",
-        status: "subscribe",
-    link: "#"
+        status: "presave",
+    link: "https://www.ticketmaster.com/event/0E00658AB880B354"
     }
    /* {
     date: "2026-12-15",
@@ -139,6 +139,10 @@ const tourButtons = {
     "subscribe": {
         image: "assets/images/buttons/subscribe.webp",
         label: "Subscribe"
+    },
+    "presave": {
+        image: "assets/images/buttons/pre-save.webp",
+        label: "Pre-Save"
     }
 };
 
@@ -208,7 +212,11 @@ function renderTourButton(show) {
     const button = tourButtons[show.status]
         || tourButtons["coming-soon"];
 
-    if (show.status === "tickets" || show.status === "subscribe") {
+    if (
+    show.status === "tickets" ||
+    show.status === "subscribe" ||
+    show.status === "presave"
+) {
 
         const isSubscribe = show.status === "subscribe";
 
