@@ -352,7 +352,7 @@ white-space: nowrap;
     top: 20%;
     right: 0;
 
-    width: 130px;
+    width: 155px;
 
     display: block;
     z-index: 999;
@@ -395,8 +395,8 @@ white-space: nowrap;
 @media (max-width: 768px) {
 
     .tour-floating-button {
-        width: 100px;
-        top: 20%;
+        width: 120px;
+        top: 24%;
         right: 0;
     }
 
