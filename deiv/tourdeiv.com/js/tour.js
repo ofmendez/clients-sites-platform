@@ -9,7 +9,7 @@ const tourDates = [
         region: "USA",
         city: "Dallas, TX",
         venue: "House of Blues",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/0C00658AB4FF8303"
     },
     {
@@ -17,7 +17,7 @@ const tourDates = [
         region: "USA",
         city: "Houston, TX",
         venue: "House of Blues Houston",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/3A006589CAB1F95F"
     },
     {
@@ -25,7 +25,7 @@ const tourDates = [
         region: "USA",
         city: "Los Angeles, CA",
         venue: "The Wiltern",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/0900658ACF576AE9"
     },
     {
@@ -33,7 +33,7 @@ const tourDates = [
         region: "USA",
         city: "Chicago, IL",
         venue: "Aragon Ballroom",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/040065841BB1BB91"
     },
     {
@@ -41,7 +41,7 @@ const tourDates = [
         region: "USA",
         city: "Silver Spring, MD",
         venue: "The Fillmore Silver Spring",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/15006588AF1D5CE2"
     },
     {
@@ -49,7 +49,7 @@ const tourDates = [
         region: "USA",
         city: "Philadelphia, PA",
         venue: "The Fillmore Philadelphia",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/02006588E199F4A9"
     },
     {
@@ -57,7 +57,7 @@ const tourDates = [
         region: "USA",
         city: "New York, NY",
         venue: "United Palace Theater",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/0000658A068191CB"
     },
     {
@@ -65,7 +65,7 @@ const tourDates = [
         region: "USA",
         city: "Wallingford, CT",
         venue: "The Dome at Oakdale",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/1D006588F9C67CF8"
     },
     {
@@ -73,7 +73,7 @@ const tourDates = [
         region: "USA",
         city: "Boston, MA",
         venue: "House of Blues Boston",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/01006587DBC5CAAC"
     },
     {
@@ -81,7 +81,7 @@ const tourDates = [
         region: "USA",
         city: "Hollywood, FL",
         venue: "Hard Rock Live Hollywood",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/0D006587CE348DD4"
     },
     {
@@ -89,7 +89,7 @@ const tourDates = [
         region: "USA",
         city: "Orlando, FL",
         venue: "Hard Rock Live",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/220065870C945D7B"
     },
     {
@@ -97,7 +97,7 @@ const tourDates = [
         region: "USA",
         city: "Atlanta, GA",
         venue: "Coca-Cola Roxy",
-        status: "presave",
+        status: "tickets",
     link: "https://www.ticketmaster.com/event/0E00658AB880B354"
     }
    /* {
