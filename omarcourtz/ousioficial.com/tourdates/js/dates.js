@@ -164,66 +164,67 @@ const tourDatesUSA = [
 
 const tourDatesLATAM = [
   {
-    "date": "JAN 15",
-    "city": "CDMX, MÉXICO",
-    "venue": "Palacio de los Deportes",
-    "status": "coming",
+    date: "JAN 15",
+    city: "CDMX, MÉXICO",
+    venue: "Palacio de los Deportes",
+    status: "tickets",
+    url: "https://www.ticketmaster.com.mx/event/1400658BC7CFBA06",
+    labelStatus: "newtickets"
+  },
+  {
+    date: "JAN 22",
+    city: "MONTERREY, MÉXICO",
+    venue: "Arena Monterrey",
+    status: "onsale",
+    saleDate: "22 DIC",
     labelStatus: "newdate"
   },
   {
-    "date": "JAN 22",
-    "city": "MONTERREY, MÉXICO",
-    "venue": "Arena Monterrey",
-    "status": "coming",
+    date: "FEB 12",
+    city: "BOGOTÁ, COLOMBIA",
+    venue: "El Corazón de Bogotá Arena",
+    status: "onsale",
+    saleDate: "22 DIC",
     labelStatus: "newdate"
   },
   {
-    "date": "FEB 12",
-    "city": "BOGOTÁ, COLOMBIA",
-    "venue": "El Corazón de Bogotá Arena",
-    "status": "coming",
+    date: "FEB 13",
+    city: "MEDELLÍN, COLOMBIA",
+    venue: "Davi Arena",
+    status: "onsale",
+    saleDate: "22 DIC",
     labelStatus: "newdate"
   },
   {
-    "date": "FEB 13",
-    "city": "MEDELLÍN, COLOMBIA",
-    "venue": "Davi Arena",
-    "status": "coming",
+    date: "FEB 19",
+    city: "CARACAS, VENEZUELA",
+    venue: "Poliedro de Caracas",
+    status: "register",
+    url: "http://ousioficial.com/registro-tour",
     labelStatus: "newdate"
   },
   {
-    "date": "FEB 19",
-    "city": "CARACAS, VENEZUELA",
-    "venue": "Poliedro de Caracas",
-    "status": "coming",
+    date: "APR 06",
+    city: "SANTIAGO, CHILE",
+    venue: "Santander Arena",
+    status: "register",
+    url: "http://ousioficial.com/registro-tour",
     labelStatus: "newdate"
   },
   {
-    "date": "APR 03",
-    "city": "ASUNCIÓN, PARAGUAY",
-    "venue": "Arena Asunción",
-    "status": "coming",
+    date: "APR 16",
+    city: "BUENOS AIRES, ARGENTINA",
+    venue: "Movistar Arena",
+    status: "register",
+    url: "http://ousioficial.com/registro-tour",
     labelStatus: "newdate"
   },
   {
-    "date": "APR 06",
-    "city": "SANTIAGO, CHILE",
-    "venue": "Santander Arena",
-    "status": "coming",
-    labelStatus: "newdate"
-  },
-  {
-    "date": "APR 16",
-    "city": "BUENOS AIRES, ARGENTINA",
-    "venue": "Movistar Arena",
-    "status": "coming",
-    labelStatus: "newdate"
-  },
-  {
-    "date": "APR 23",
-    "city": "STO. DOMINGO, RD",
-    "venue": "Palacio de los Deportes",
-    "status": "coming",
+    date: "APR 23",
+    city: "STO. DOMINGO, RD",
+    venue: "Palacio de los Deportes",
+    status: "register",
+    url: "http://ousioficial.com/registro-tour",
     labelStatus: "newdate"
   }
 ];
@@ -337,19 +338,25 @@ function createTourLabel(item) {
 
 function createTourAction(item, region) {
 
-  if (["tickets", "presale"].includes(item.status) && item.url) {
+  // BOTONES CLICKEABLES
+
+  if (["tickets", "presale", "register"].includes(item.status) && item.url) {
 
     const buttonText =
-      item.status === "presale"
-        ? "PRE-SALE"
-        : region === "ousipass"
-          ? "OUSI PASS"
-          : "TICKETS";
+      item.status === "register"
+        ? "REGÍSTRATE"
+        : item.status === "presale"
+          ? "PRE-SALE"
+          : region === "ousipass"
+            ? "OUSI PASS"
+            : "TICKETS";
 
     const ariaText =
-      item.status === "presale"
-        ? `Preventa para ${item.city}`
-        : `Tickets para ${item.city}`;
+      item.status === "register"
+        ? `Regístrate para ${item.city}`
+        : item.status === "presale"
+          ? `Preventa para ${item.city}`
+          : `Tickets para ${item.city}`;
 
     return `
       <a
@@ -371,9 +378,41 @@ function createTourAction(item, region) {
   }
 
 
-  if (["tickets", "presale"].includes(item.status) && !item.url) {
-    return `<span class="tour-btn" aria-disabled="true" title="Enlace pendiente">${item.status === "presale" ? "PRE-SALE" : "TICKETS"}</span>`;
+  // BOTONES SIN ENLACE
+
+  if (["tickets", "presale", "register"].includes(item.status) && !item.url) {
+
+    const buttonText =
+      item.status === "register"
+        ? "REGÍSTRATE"
+        : item.status === "presale"
+          ? "PRE-SALE"
+          : "TICKETS";
+
+    return `
+      <span
+        class="tour-btn"
+        aria-disabled="true"
+        title="Enlace pendiente"
+      >
+        ${buttonText}
+      </span>
+    `;
   }
+
+
+  // FECHA DE SALIDA A LA VENTA
+
+  if (item.status === "onsale") {
+  return `
+    <span class="tour-status tour-status--coming tour-status--onsale">
+      VENTA ${item.saleDate}
+    </span>
+  `;
+}
+
+
+  // SOLD OUT
 
   if (item.status === "soldout") {
     return `
@@ -383,6 +422,8 @@ function createTourAction(item, region) {
     `;
   }
 
+
+  // COMING SOON
 
   return `
     <span class="tour-status tour-status--coming">

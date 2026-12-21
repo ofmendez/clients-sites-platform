@@ -1293,3 +1293,23 @@ body.popup-open{
 /* Ocultar temporalmente las regiones */
 .tour-tabs[hidden] { display: none !important; }
 .tour-btn[aria-disabled="true"] { cursor: default; pointer-events: none; }
+
+
+
+/* FECHA DE SALIDA A LA VENTA */
+
+.tour-status--onsale {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+  gap: 3px;
+  cursor: default;
+}
+
+.tour-status--onsale span:last-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
