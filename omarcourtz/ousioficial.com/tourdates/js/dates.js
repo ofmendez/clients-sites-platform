@@ -175,9 +175,9 @@ const tourDatesLATAM = [
     date: "JAN 22",
     city: "MONTERREY, MÉXICO",
     venue: "Arena Monterrey",
-    status: "onsale",
-    saleDate: "22 DIC",
-    labelStatus: "newdate"
+    status: "tickets",
+    url: "https://www.superboletos.com/landing-evento/VI0j9p2-UCpwMSqiMNkkLg",
+    labelStatus: "newtickets"
   },
   {
     date: "FEB 12",
