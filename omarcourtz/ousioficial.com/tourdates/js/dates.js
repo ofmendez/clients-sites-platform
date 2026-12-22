@@ -183,17 +183,17 @@ const tourDatesLATAM = [
     date: "FEB 12",
     city: "BOGOTÁ, COLOMBIA",
     venue: "El Corazón de Bogotá Arena",
-    status: "onsale",
-    saleDate: "22 DIC",
-    labelStatus: "newdate"
+    status: "tickets",
+    url: "https://www.tuboleta.com/es/eventos/omar-courtz-por-si-manana-no-estoy-2027-bogota",
+    labelStatus: "newtickets"
   },
   {
     date: "FEB 13",
     city: "MEDELLÍN, COLOMBIA",
     venue: "Davi Arena",
-    status: "onsale",
-    saleDate: "22 DIC",
-    labelStatus: "newdate"
+    status: "tickets",
+    url: "https://web.tuboleta.com/images/Eventos/Omar-Courtz-Por-Si-Manana-No-Estoy-Medellin/index.html",
+    labelStatus: "newtickets"
   },
   {
     date: "FEB 19",
@@ -207,9 +207,9 @@ const tourDatesLATAM = [
     date: "APR 06",
     city: "SANTIAGO, CHILE",
     venue: "Santander Arena",
-    status: "register",
-    url: "http://ousioficial.com/registro-tour",
-    labelStatus: "newdate"
+    status: "tickets",
+    url: "https://www.puntoticket.com/omar-courtz",
+    labelStatus: "newtickets"
   },
   {
     date: "APR 16",
