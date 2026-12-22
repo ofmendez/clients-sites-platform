@@ -167,9 +167,8 @@ const tourDatesLATAM = [
     date: "JAN 15",
     city: "CDMX, MÉXICO",
     venue: "Palacio de los Deportes",
-    status: "tickets",
-    url: "https://www.ticketmaster.com.mx/event/1400658BC7CFBA06",
-    labelStatus: "lowtickets"
+    status: "soldout",
+    labelStatus: "soldout"
   },
   {
     date: "JAN 16",
@@ -183,9 +182,8 @@ const tourDatesLATAM = [
     date: "JAN 22", 
     city: "MONTERREY, MÉXICO",
     venue: "Arena Monterrey",
-    status: "tickets",
-    url: "https://www.superboletos.com/landing-evento/VI0j9p2-UCpwMSqiMNkkLg",
-    labelStatus: "lowtickets"
+    status: "soldout",
+    labelStatus: "soldout"
   },
   {
     date: "JAN 23", 
