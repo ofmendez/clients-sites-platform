@@ -172,7 +172,7 @@ const tourDatesLATAM = [
     labelStatus: "newtickets"
   },
   {
-    date: "JAN 22",
+    date: "JAN 22", 
     city: "MONTERREY, MÉXICO",
     venue: "Arena Monterrey",
     status: "tickets",
@@ -231,7 +231,7 @@ const tourDatesLATAM = [
 
 /* =========================================================
    OUSI PASS
-   Usa exactamente las mismas fechas de USA
+   Usa las mismas fechas de USA
 ========================================================= */
 
 const tourDatesOUSIPASS = [
