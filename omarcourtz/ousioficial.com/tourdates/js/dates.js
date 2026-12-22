@@ -190,7 +190,7 @@ const tourDatesLATAM = [
     city: "MONTERREY, MÉXICO",
     venue: "Arena Monterrey",
     status: "tickets",
-    url: "https://www.superboletos.com/landing-evento/VI0j9p2-UCpwMSqiMNkkLg",
+    url: "https://web2.superboletos.com/SuperBoletos/landing-evento?event_id=Iol6NI59xT4wKI7yQABNsw ",
     labelStatus: "newdate"
   },
   {
@@ -219,6 +219,13 @@ const tourDatesLATAM = [
   },
   {
     date: "APR 06",
+    city: "SANTIAGO, CHILE",
+    venue: "Santander Arena",
+    status: "soldout",
+    labelStatus: "soldout"
+  },
+  {
+    date: "APR 07",
     city: "SANTIAGO, CHILE",
     venue: "Santander Arena",
     status: "tickets",
