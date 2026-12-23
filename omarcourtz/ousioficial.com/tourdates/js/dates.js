@@ -236,9 +236,9 @@ const tourDatesLATAM = [
     date: "APR 16",
     city: "BUENOS AIRES, ARGENTINA",
     venue: "Movistar Arena",
-    status: "register",
-    url: "http://ousioficial.com/registro-tour",
-    labelStatus: "newdate"
+    status: "tickets",
+    url: "https://www.movistararena.com.ar/show/949f1877-625b-479f-893a-1ae09da0f00f",
+    labelStatus: "newtickets"
   },
   {
     date: "APR 23",
